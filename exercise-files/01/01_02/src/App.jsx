@@ -10,7 +10,7 @@ function Dashboard({ children }) {
 }
 
 function Counter() {
-  const [count, setCount] = useState(0);
+
   console.log('🔁 Counter re-rendered');
   return (
     <button onClick={() => setCount(count + 1)}>Count: {count}</button>
@@ -20,6 +20,7 @@ function Counter() {
 function App() {
 
   const [message, setMessage] = useState('');
+  const [count, setCount] = useState(0);
   console.log('🔁 App re-rendered');
   // 🔁 Changing message re-renders everything — even the Counter unnecessarily
   return (
