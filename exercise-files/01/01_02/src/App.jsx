@@ -1,25 +1,40 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
-const Counter = ({ count, setCount }) => {
-  useEffect(() => {
-    console.log('Counter component mounted or updated');
-    return () => {
-      console.log('Counter component unmounted');
-    };
-  }, []);
-
+function Dashboard({ children }) {
+  console.log('🔁 Dashboard re-rendered');
   return (
-    <button onClick={() => setCount(count + 1)}>
-      {count}
-    </button>
+    <div>
+      {children}
+    </div>
   );
-};
-
-
-function App() {
-  const [count, setCount] = useState(0);
-  console.log('Main App component mounted or updated');
-  return (<Counter count={count} setCount={setCount} />);
 }
 
-export default App;
+function Counter() {
+  const [count, setCount] = useState(0);
+  console.log('🔁 Counter re-rendered');
+  return (
+    <button onClick={() => setCount(count + 1)}>Count: {count}</button>
+  );
+}
+
+function App() {
+
+  const [message, setMessage] = useState('');
+  console.log('🔁 App re-rendered');
+  // 🔁 Changing message re-renders everything — even the Counter unnecessarily
+  return (
+    <div>
+      <input
+        value={message}
+        onChange={(e) => setMessage(e.target.value)}
+        placeholder="Type a message"
+      />
+      <Dashboard>
+        <Counter />
+      </Dashboard>
+    </div>
+  );
+}
+
+
+export default App
