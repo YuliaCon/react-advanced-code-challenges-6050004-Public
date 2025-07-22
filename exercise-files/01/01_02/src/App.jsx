@@ -1,27 +1,39 @@
-import React, { useState, useEffect } from 'react';
-
-const Counter = ({ count, increment }) => {
-  useEffect(() => {
-    console.log('🔁 Counter rendered');
-  });
-
-  return (
-    <button onClick={increment}>
-      Count: {count}
-    </button>
-  );
-};
+import { useState } from 'react';
 
 function App() {
   const [count, setCount] = useState(0);
+  const [message, setMessage] = useState('');
 
-  const increment = () => {
-    setCount(count + 1);
-  };
-
-  console.log('🔁 App rendered');
-
-  return (<Counter count={count} increment={increment} />);
+  // 🔁 Changing message re-renders everything — even the Counter unnecessarily
+  return (
+    <div>
+      <input
+        value={message}
+        onChange={(e) => setMessage(e.target.value)}
+        placeholder="Type a message"
+      />
+      <Dashboard count={count} setCount={setCount} />
+    </div>
+  );
 }
 
-export default App;
+function Dashboard({ count, setCount }) {
+  console.log('🔁 Dashboard re-rendered');
+  return (
+    <div>
+      <h2>Dashboard</h2>
+      <Counter count={count} setCount={setCount} />
+    </div>
+  );
+}
+
+
+
+function Counter({ count, setCount }) {
+  console.log('🔁 Counter re-rendered');
+  return (
+    <button onClick={() => setCount(count + 1)}>Count: {count}</button>
+  );
+}
+
+export default App
