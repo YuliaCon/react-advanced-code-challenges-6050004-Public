@@ -1,30 +1,40 @@
 import React, { useEffect, useState, useMemo } from 'react';
 
 function UserProfile({ first, last, theme }) {
-  const [profile, setProfile] = useState(null);
+  const [data, setData] = useState({ first: null, last: null });
   const [fullName, setFullName] = useState(null)
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
   const [clickCount, setClickCount] = useState(0);
 
-  // ✅ 1. Split unrelated logic into separate useEffects
 
-
-  useEffect(() => {
-    setLoading(true);
-    const fetchData = async () => {
+  const fetchData = async () => {
+    try {
+      setLoading(true);
       const res = await fetch('/api/data');
       const json = await res.json();
       setData(json);
-    };
+    } catch (e) {
+      setError(e)
+    }
+  };
 
+
+  useEffect(() => {
     fetchData(); // no error handling!
+  }, []);
 
+  useEffect(() => {
     localStorage.setItem('theme', theme);
-    document.title = `You clicked ${count} times`;
-    setProfile(data);
-  }, [count, theme]);
+  }, [theme])
 
+  useEffect(() => {
+    document.title = `You clicked ${count} times`;
+  }, [count])
+
+  const profile = useMemo(() => {
+    return data.name + ", " + data.first
+  }, [data])
 
 
   if (loading) return <p>Loading profile...</p>;
