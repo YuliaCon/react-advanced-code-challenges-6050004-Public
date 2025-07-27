@@ -74,9 +74,10 @@ const List = memo(function ItemList() {
 
 
 const WeatherCard = memo(function WeatherCard() {
-  const { loading, weather } = useWeatherContext()
+  const { loading, weather, error } = useWeatherContext()
 
   if (loading) return <p style={styles.weatherCard}>Loading weather...</p>;
+  if (error) return <p style={styles.weatherCard}>Something went wrong ...</p>
 
   return (
     <div style={styles.weatherCard}>
