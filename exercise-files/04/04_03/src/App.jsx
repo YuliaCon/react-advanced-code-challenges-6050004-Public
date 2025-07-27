@@ -4,7 +4,7 @@ import { styles, navLinks } from "./dashboardConfig"
 
 
 const ToolBar = memo(function ToolBar() {
-  const { count, time } = useContext(DashboardContext)
+  const { state: { count, time } } = useContext(DashboardContext)
   return (<div style={styles.toolbar}>
     <strong>📈 Dashboard</strong>
     <div>
@@ -16,7 +16,6 @@ const ToolBar = memo(function ToolBar() {
 
 
 const Sidebar = memo(function Sidebar() {
-  const { count, time } = useContext(DashboardContext)
   return (<div style={styles.sidebar}>
     <nav>
       <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -34,7 +33,7 @@ const Sidebar = memo(function Sidebar() {
 })
 
 const ItemList = memo(function ItemList() {
-  const { items } = useContext(DashboardContext)
+  const { state: { items } } = useContext(DashboardContext)
   return (
     <div style={styles.card}>
       <h3>📝 Todo</h3>
@@ -48,7 +47,7 @@ const ItemList = memo(function ItemList() {
 })
 
 function App() {
-  const { setMessage, addItem, message } = useContext(DashboardContext)
+  const { dispatch, state: { message } } = useContext(DashboardContext)
   return (
     <>
       <ToolBar />
@@ -57,11 +56,11 @@ function App() {
         <div style={styles.inputGroup}>
           <input
             value={message}
-            onChange={(e) => setMessage(e.target.value)}
+            onChange={(e) => dispatch({ type: "SET_MESSAGE", payload: e.target.value })}
             placeholder="Add a task..."
             style={styles.input}
           />
-          <button style={styles.button} onClick={addItem}>Add</button>
+          <button style={styles.button} onClick={() => dispatch({ type: "ADD_ITEM" })}>Add</button>
         </div>
         <ItemList />
       </div>
