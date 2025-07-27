@@ -25,17 +25,15 @@ const list = [
 ]
 
 
-const Component = ({ count }) => {
+const Component = React.memo(function Componebt({ count }) {
   console.log("Rendered Expensive Component");
   return (<p>{count}</p>);
-}
-
+})
 
 function List() {
   const [items] = useState(list)
 
-  const visibleItems = () => items?.filter(item => item.reference);
-  // runs every render
+  const visibleItems = useMemo(() => items?.filter(item => item.reference), [items]);
 
   return (
     <ul>
