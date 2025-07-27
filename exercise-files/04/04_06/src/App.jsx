@@ -1,10 +1,10 @@
 import { memo, useContext } from 'react';
-import { useDashboardContext, useToolBarContext } from './context';
+import { useDashboardContext, useToolbarContext } from "./context"
 import { styles, navLinks } from "./dashboardConfig"
 
 
 const ToolBar = memo(function ToolBar() {
-  const { count, time } = useToolBarContext()
+  const { count, time } = useToolbarContext()
   return (<div style={styles.toolbar} >
     <strong>📈 Dashboard</strong>
     <div>
@@ -61,7 +61,6 @@ function Content({ children }) {
   return (<div style={styles.content}>{children}</div >)
 }
 function App() {
-
   return (
     <>
       <ToolBar />

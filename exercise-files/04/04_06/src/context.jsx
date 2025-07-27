@@ -1,9 +1,7 @@
-import { Children } from "react";
 import { createContext, useContext, useState, useCallback, useEffect, useMemo } from "react";
 
 export const DashboardContext = createContext();
 export const ToolBarContext = createContext();
-
 
 export function DashboardProvider({ children }) {
     const [message, setMessage] = useState('');
@@ -55,5 +53,7 @@ export function DashboardProvider({ children }) {
 
     );
 }
+export const useDashboardContext = () => useContext(DashboardContext)
+export const useToolbarContext = () => useContext(ToolBarContext)
 export default DashboardProvider;
 
