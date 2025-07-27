@@ -49,6 +49,7 @@ const ItemList = memo(function ItemList() {
 
 function App() {
   const { setMessage, addItem, message } = useContext(DashboardContext)
+
   return (
     <>
       <ToolBar />

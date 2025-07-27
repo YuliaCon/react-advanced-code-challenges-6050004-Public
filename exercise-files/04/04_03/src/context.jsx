@@ -1,47 +1,60 @@
-import { createContext, useState, useEffect, useCallback, useMemo } from "react"
+import { createContext, useContext, useReducer, useEffect } from "react";
 
-export const DashboardContext = createContext()
+export const DashboardContext = createContext();
 
-export function DashboardProvider({ children }) {
-  const [message, setMessage] = useState('');
-  const [items, setItems] = useState(['Learn React', 'Build Dashboard', 'Optimize Performance']);
-  const [count, setCount] = useState(60);
-  const [time, setTime] = useState('');
+const initialState = {
+  message: '',
+  items: ['Learn React', 'Build Dashboard', 'Optimize Performance'],
+  count: 60,
+  time: new Date().toLocaleTimeString(),
+};
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTime(new Date().toLocaleTimeString());
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
-    if (count > 0) {
-      const countdown = setInterval(() => {
-        setCount(c => c - 1);
-      }, 1000);
-      return () => clearInterval(countdown);
-    }
-  }, [count]);
-
-  const addItem = () => {
-    if (message.trim()) {
-      setItems(prev => [...prev, message.trim()]);
-      setMessage('');
-    }
-  };
-
-  const value = useMemo(() => {
-    return {
-      setMessage,
-      addItem,
-      items,
-      count,
-      time
-    }
-  }, [setMessage, addItem, items, count, time])
-
-  return <DashboardContext.Provider value={value}>{children}</DashboardContext.Provider>
+function reducer(state, action) {
+  switch (action.type) {
+    case 'SET_MESSAGE':
+      return { ...state, message: action.payload };
+    case 'ADD_ITEM':
+      return {
+        ...state,
+        items: [...state.items, state.message.trim()],
+        message: '',
+      };
+    case 'TICK':
+      return { ...state, count: state.count > 0 ? state.count - 1 : 0 };
+    case 'UPDATE_TIME':
+      return { ...state, time: new Date().toLocaleTimeString() };
+    default:
+      return state;
+  }
 }
 
-export default DashboardProvider
+
+function DashboardProvider({ children }) {
+  const [state, dispatch] = useReducer(reducer, initialState);
+
+  // Clock
+  useEffect(() => {
+    const interval = setInterval(() => {
+      dispatch({ type: 'UPDATE_TIME' });
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Countdown timer
+  useEffect(() => {
+    if (state.count > 0) {
+      const interval = setInterval(() => {
+        dispatch({ type: 'TICK' });
+      }, 1000);
+      return () => clearInterval(interval);
+    }
+  }, [state.count]);
+
+  return (
+    <DashboardContext value={{ state, dispatch }}>
+      {children}
+    </DashboardContext>
+  );
+}
+export default DashboardProvider;
+
