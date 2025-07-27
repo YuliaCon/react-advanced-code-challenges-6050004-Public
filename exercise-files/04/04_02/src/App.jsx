@@ -1,8 +1,10 @@
-import { useState, useEffect, memo } from 'react';
+import { useContext, memo } from 'react';
+import { DashboardContext } from './context';
 import { styles, navLinks } from "./dashboardConfig"
 
 
-const ToolBar = memo(function ToolBar({ count, time }) {
+const ToolBar = memo(function ToolBar() {
+  const { count, time } = useContext(DashboardContext)
   return (<div style={styles.toolbar}>
     <strong>📈 Dashboard</strong>
     <div>
@@ -13,7 +15,8 @@ const ToolBar = memo(function ToolBar({ count, time }) {
 })
 
 
-const Sidebar = memo(function Sidebar({ count, time }) {
+const Sidebar = memo(function Sidebar() {
+  const { count, time } = useContext(DashboardContext)
   return (<div style={styles.sidebar}>
     <nav>
       <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -30,7 +33,8 @@ const Sidebar = memo(function Sidebar({ count, time }) {
   </div>)
 })
 
-const ItemList = memo(function ItemList({ items }) {
+const ItemList = memo(function ItemList() {
+  const { items } = useContext(DashboardContext)
   return (
     <div style={styles.card}>
       <h3>📝 Todo</h3>
@@ -44,37 +48,10 @@ const ItemList = memo(function ItemList({ items }) {
 })
 
 function App() {
-  const [message, setMessage] = useState('');
-  const [items, setItems] = useState(['Learn React', 'Build Dashboard', 'Optimize Performance']);
-  const [count, setCount] = useState(60);
-  const [time, setTime] = useState('');
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTime(new Date().toLocaleTimeString());
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
-    if (count > 0) {
-      const countdown = setInterval(() => {
-        setCount(c => c - 1);
-      }, 1000);
-      return () => clearInterval(countdown);
-    }
-  }, [count]);
-
-  const addItem = () => {
-    if (message.trim()) {
-      setItems(prev => [...prev, message.trim()]);
-      setMessage('');
-    }
-  };
-
+  const { setMessage, addItem, message } = useContext(DashboardContext)
   return (
     <>
-      <ToolBar count={count} time={time} />
+      <ToolBar />
       <Sidebar />
       <div style={styles.content}>
         <div style={styles.inputGroup}>
@@ -86,7 +63,7 @@ function App() {
           />
           <button style={styles.button} onClick={addItem}>Add</button>
         </div>
-        <ItemList items={items} />
+        <ItemList />
       </div>
     </>
   );
