@@ -5,7 +5,7 @@ import { useWeatherContext } from './WeatherContext';
 import { styles, navLinks } from "./dashboardConfig"
 import { ErrorBoundary } from "react-error-boundary";
 
-// 1. Composant ErrorFallback
+// 1. ErrorFallback
 const ErrorFallback = ({ error }) => {
   return (
     <div
@@ -20,7 +20,7 @@ const ErrorFallback = ({ error }) => {
         backgroundColor: '#fdd'
       }}
     >
-      <pre style={{ color: 'red' }}>{error.message}</pre>
+      <pre style={{ color: 'red' }}>Something went wrong: {error.message}</pre>
     </div>
   );
 };
@@ -100,6 +100,8 @@ const withErrorBoundary = (WrappedComponent) => {
   );
 };
 
+const WeatherCardwithErrorHandling = withErrorBoundary(WeatherCard)
+
 const WeatherCard = memo(function WeatherCard() {
   const { loading, weather, error } = useWeatherContext()
 
@@ -128,7 +130,7 @@ function App() {
       <Content>
 
         <List />
-        <WeatherCard />
+        <WeatherCardwithErrorHandling />
       </Content>
     </>
   );
