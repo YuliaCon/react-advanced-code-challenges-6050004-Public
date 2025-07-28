@@ -18,7 +18,7 @@ function WeatherProvider({ children }) {
 
                 const { lat, lon } = coordinates[0]
                 const res = await fetch(
-                    `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=xxx`
+                    `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${API_KEY}`
                 );
                 if (!res.ok) throw new Error('Failed to fetch weather data');
                 const data = await res.json();

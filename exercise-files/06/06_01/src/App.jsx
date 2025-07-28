@@ -11,6 +11,7 @@ const ErrorFallback = ({ error }) => {
     <div
       role="alert"
       style={{
+        ...styles.weatherCard,
         width: "100vw",
         display: "flex",
         justifyContent: "center",
@@ -20,7 +21,7 @@ const ErrorFallback = ({ error }) => {
         backgroundColor: '#fdd'
       }}
     >
-      <pre style={{ color: 'red' }}>Something went wrong: {error.message}</pre>
+      <pre style={{ color: 'red' }}>{error.message}</pre>
     </div>
   );
 };
@@ -116,6 +117,8 @@ const WeatherCard = memo(function WeatherCard() {
   )
 })
 
+const WeatherCardWithBoundaries = withErrorBoundary(WeatherCard)
+
 function Content({ children }) {
   return (<div style={styles.content}>{children}</div >)
 }
@@ -128,7 +131,7 @@ function App() {
       <Content>
 
         <List />
-        <WeatherCard />
+        <WeatherCardWithBoundaries />
       </Content>
     </>
   );
